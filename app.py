@@ -1,6 +1,6 @@
 
 import streamlit as st
-
+from sympy import symbols, Eq, solve, sympify
 st.set_page_config(
     page_title="EduSpark AI",
     page_icon="✨",
@@ -45,4 +45,35 @@ st.divider()
 st.caption(
     "EduSpark AI | Your Learning Companion"
 )
+st.caption(
+    "EduSpark AI | Your Learning Companion"
+)
 
+# Mathematics Tutor
+st.divider()
+
+st.header("📐 Mathematics Tutor")
+st.write("Enter a mathematical equation and get its solution.")
+
+equation = st.text_input(
+    "Enter your equation:",
+    placeholder="Example: 2*x + 6 = 16"
+)
+
+if st.button("Solve Equation"):
+    try:
+        x = symbols('x')
+
+        left, right = equation.split("=")
+
+        equation_obj = Eq(
+            sympify(left),
+            sympify(right)
+        )
+
+        answer = solve(equation_obj, x)
+
+        st.success(f"Solution: x = {answer[0]}")
+
+    except Exception:
+        st.error("Please enter a valid equation.")
