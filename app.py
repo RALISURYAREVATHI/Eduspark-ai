@@ -401,24 +401,32 @@ if st.button("Start Learning", key="smart_learning_button"):
     if topic:
         st.info("Preparing your AI lesson...")
 
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=f"""
-            Teach {topic} to {student_class} students
-            in {subject}.
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.8-flash",
+                contents=f"""
+                Teach {topic} to {student_class} students
+                in {subject}.
 
-            Include:
-            1. Simple explanation
-            2. Important points
-            3. Two easy examples
-            4. Three practice questions with answers
+                Include:
+                1. Simple explanation
+                2. Important points
+                3. Two easy examples
+                4. Three practice questions with answers
 
-            Use simple language suitable for the class.
-            """
-        )
+                Use simple language suitable for the class.
+                """
+            )
 
-        st.subheader("📚 Your AI Lesson")
-        st.markdown(response.text)
+            st.subheader("📚 Your AI Lesson")
+            st.markdown(response.text)
+
+        except Exception:
+            st.warning(
+                "Our AI tutor is busy right now. "
+                "Please try again in a few moments."
+            )
+
     else:
         st.warning("Please enter a topic first!")
     
