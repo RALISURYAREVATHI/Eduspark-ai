@@ -256,11 +256,19 @@ if uploaded_file is not None:
 
     for page in pdf_reader.pages:
         pdf_text += page.extract_text() or ""
-
     st.success("PDF uploaded successfully!")
-    st.divider()
-st.subheader("🤖 Ask Gemini AI")
 
+    st.text_area(
+        "Extracted PDF Text",
+        pdf_text,
+        height=300
+    )
+
+    extracted_questions = extract_mcqs(pdf_text)
+
+    st.divider()
+
+st.subheader("🤖 Ask Gemini AI")
 user_question = st.text_input("Ask me anything")
 
 if st.button("Ask Gemini"):
@@ -271,12 +279,7 @@ if st.button("Ask Gemini"):
 )
         st.write(response.text)
 
-    st.text_area(
-        "Extracted PDF Text",
-        pdf_text,
-        height=300
-    )
-    extracted_questions = extract_mcqs(pdf_text)
+   
 
     st.subheader("🤖 Automatically Extracted Questions")
 
