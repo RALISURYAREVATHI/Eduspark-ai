@@ -4,9 +4,9 @@ import random
 import re
 import PyPDF2
 from google import genai
-genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
-
-model = genai.GenerativeModel("gemini-2.0-flash")
+client = genai.Client(
+    api_key=st.secrets["GEMINI_API_KEY"]
+)
 from sympy import symbols, Eq, solve, sympify
 st.set_page_config(
     page_title="EduSpark AI",
@@ -256,7 +256,10 @@ user_question = st.text_input("Ask me anything")
 
 if st.button("Ask Gemini"):
     if user_question:
-        response = model.generate_content(user_question)
+        response = client.models.generate_content(
+    model="gemini-3.8-flash",
+    contents=user_question
+)
         st.write(response.text)
 
     st.text_area(
