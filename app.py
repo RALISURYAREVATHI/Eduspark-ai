@@ -398,7 +398,7 @@ topic = st.text_input(
     key="smart_learning_topic"
 )
 
-if st.button("Start Learning"):
+if st.button("Start Learning", key="smart_learning_button"):
     st.write("Your selected class:", student_class)
     st.info(f"Preparing a lesson for {student_class} {subject} students...")
     st.write("Your selected subject:", subject)
