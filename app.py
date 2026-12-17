@@ -393,7 +393,10 @@ subject = st.selectbox(
     ["Mathematics", "Science", "English", "Computer Science"],
     key="smart_learning_subject"
 )
-topic = st.text_input("Enter a topic you want to learn")
+topic = st.text_input(
+    "Enter a topic you want to learn",
+    key="smart_learning_topic"
+)
 
 if st.button("Start Learning"):
     st.write("Your selected class:", student_class)
