@@ -1,6 +1,7 @@
 
 import streamlit as st
 import random
+import re
 import PyPDF2
 from sympy import symbols, Eq, solve, sympify
 st.set_page_config(
@@ -150,6 +151,35 @@ if submitted:
         else:
             st.write("Keep practising. You can do it! 💪")
 
+def extract_mcqs(text):
+    pattern = r"Question\s+\d+:\s*(.*?)(?=Question\s+\d+:|$)"
+
+    matches = re.findall(pattern, text, re.DOTALL | re.IGNORECASE)
+
+    extracted_questions = []
+
+    for item in matches:
+        options = re.findall(
+            r"\(([a-d])\)\s*(.*?)(?=\([a-d]\)|$)",
+            item,
+            re.DOTALL | re.IGNORECASE
+        )
+
+        if len(options) >= 4:
+            question_text = re.split(
+                r"\([a-d]\)",
+                item,
+                maxsplit=1
+            )[0].strip()
+
+            choices = [option[1].strip() for option in options[:4]]
+
+            extracted_questions.append(
+                (question_text, choices)
+            )
+
+    return extracted_questions
+
 # PDF Question Bank
 st.divider()
 
@@ -177,5 +207,14 @@ if uploaded_file is not None:
         pdf_text,
         height=300
     )
+    extracted_questions = extract_mcqs(pdf_text)
 
+    st.subheader("🤖 Automatically Extracted Questions")
+
+    st.write(f"Questions found: {len(extracted_questions)}")
+
+    for i, (question, options) in enumerate(extracted_questions):
+        st.write(f"**Question {i+1}: {question}**")
+        for option in options:
+            st.write(f"- {option}")
 
