@@ -271,7 +271,7 @@ st.subheader("🤖 Ask Gemini AI")
 
 user_question = st.text_input("Ask me anything", key="gemini_question")
 
-if st.button("Ask Gemini"):
+if st.button("Ask Gemini", key="gemini_button"):
     if user_question:
         response = client.models.generate_content(
             model="gemini-3.8-flash",
