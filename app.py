@@ -430,11 +430,8 @@ if st.button("Start Learning", key="smart_learning_button"):
             st.subheader("📚 Your AI Lesson")
             st.markdown(response.text)
 
-        except Exception:
-            st.warning(
-                "Our AI tutor is busy right now. "
-                "Please try again in a few moments."
-            )
+       except Exception as e:
+    st.error(f"Gemini error: {e}")
 
     else:
         st.warning("Please enter a topic first!")
