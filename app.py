@@ -269,7 +269,7 @@ if uploaded_file is not None:
     st.divider()
 st.subheader("🤖 Ask Gemini AI")
 
-user_question = st.text_input("Ask me anything")
+user_question = st.text_input("Ask me anything", key="gemini_question")
 
 if st.button("Ask Gemini"):
     if user_question:
