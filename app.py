@@ -248,6 +248,19 @@ if uploaded_file is not None:
     st.subheader("🤖 Automatically Extracted Questions")
 
     st.write(f"Questions found: {len(extracted_questions)}")
+   
+    correct_answers = [
+        "10,234",
+        "98,765",
+        "2",
+        "none of these",
+        "79,999",
+        "1,00,000",
+        "9771",
+        "707007",
+        "one lakh"
+    ]
+
     with st.form("pdf_quiz_form"):
         answers = []
 
@@ -263,6 +276,18 @@ if uploaded_file is not None:
         submitted = st.form_submit_button("Submit Quiz")
 
     if submitted:
-        answered = sum(answer is not None for answer in answers)
-        st.success(f"You answered {answered} out of {len(extracted_questions)} questions!")
-    
+        score = 0
+
+        for i, answer in enumerate(answers):
+            if answer is not None and answer.strip().lower() == correct_answers[i].lower():
+                score += 1
+
+        st.success(f"Your Score: {score} / {len(extracted_questions)}")
+
+        st.subheader("📋 Answer Review")
+
+        for i, answer in enumerate(answers):
+            st.write(f"**Question {i+1}**")
+            st.write(f"Your answer: {answer if answer else 'Not answered'}")
+            st.write(f"Correct answer: {correct_answers[i]}")
+
