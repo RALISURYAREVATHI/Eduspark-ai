@@ -1,5 +1,7 @@
 
 import streamlit as st
+import random
+import PyPDF2
 from sympy import symbols, Eq, solve, sympify
 st.set_page_config(
     page_title="EduSpark AI",
@@ -88,26 +90,6 @@ level = st.selectbox(
     ["Easy", "Medium", "Hard"]
 )
 
-if level == "Easy":
-    questions = [
-        ("What is 5 + 3?", ["6", "8", "9", "10"], "8"),
-        ("What is 10 - 4?", ["4", "5", "6", "7"], "6"),
-        ("What is 3 × 4?", ["7", "12", "14", "16"], "12")
-    ]
-
-elif level == "Medium":
-    questions = [
-        ("Solve: x + 5 = 12", ["5", "6", "7", "8"], "7"),
-        ("What is 15 × 4?", ["45", "50", "60", "65"], "60"),
-        ("Solve: 2*x = 18", ["7", "8", "9", "10"], "9")
-    ]
-
-else:
-    questions = [
-        ("Solve: 3*x + 5 = 20", ["4", "5", "6", "7"], "5"),
-        ("What is 12 squared?", ["124", "132", "144", "156"], "144"),
-        ("Solve: 5*x - 10 = 30", ["6", "7", "8", "9"], "8")
-    ]
 
 with st.form("level_quiz"):
     answers = []
