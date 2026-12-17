@@ -189,15 +189,18 @@ def extract_mcqs(text):
 
     extracted_questions = []
 
+
     for item in matches:
         # Remove page numbers and advertisement text
-       item = re.sub(r"\b\d+\s*/\s*\d+\b", " ", item)
-item = re.sub(
-    r"Chrome is fast.*?(?=\([a-d]\)|Question\s+\d+\s*:|$)",
-    " ",
-    item,
-    flags=re.I | re.S
-)
+        item = re.sub(r"\b\d+\s*/\s*\d+\b", " ", item)
+
+        item = re.sub(
+            r"Chrome is fast.*?(?=\([a-d]\)|Question\s+\d+\s*:|$)",
+            " ",
+            item,
+            flags=re.I | re.S
+        )
+
         options = re.findall(
             r"\(([a-d])\)\s*(.*?)(?=\([a-d]\)|$)",
             item,
@@ -217,6 +220,7 @@ item = re.sub(
             ]
 
             extracted_questions.append((question_text, choices))
+
 
     return extracted_questions
 
