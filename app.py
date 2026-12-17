@@ -310,7 +310,23 @@ if st.button("Ask Gemini"):
         submitted = st.form_submit_button("Submit Quiz")
 
     if submitted:
-        if submitted:
+        if any(answer is None for answer in answers):
+            st.warning("Please answer all questions!")
+        else:
+            score = 0
+
+            for i, answer in enumerate(answers):
+                if answer.strip().lower() == correct_answers[i].strip().lower():
+                    score += 1
+
+            st.success(f"Your Score: {score} / {len(extracted_questions)}")
+
+            st.subheader("📋 Answer Review")
+
+            for i, answer in enumerate(answers):
+                st.write(f"**Question {i+1}**")
+                st.write(f"Your answer: {answer}")
+                st.write(f"Correct answer: {correct_answers[i]}")
     if any(answer is None for answer in answers):
         st.warning("Please answer all questions!")
     else:
