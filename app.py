@@ -397,26 +397,28 @@ topic = st.text_input(
     "Enter a topic you want to learn",
     key="smart_learning_topic"
 )
-
 if st.button("Start Learning", key="smart_learning_button"):
-    st.write("Your selected class:", student_class)
-    st.info(f"Preparing a lesson for {student_class} {subject} students...")
-    st.write("Your selected subject:", subject)
-    st.write("Your selected topic:", topic)
-st.write("Learn any topic with simple explanations and examples.")
-student_class = st.selectbox(
-    "Choose your class",
-    [f"Class {i}" for i in range(1, 11)]
-)
-subject = st.selectbox(
-    "Choose a subject",
-    ["Mathematics", "Science", "English", "Computer Science"]
-)
+    if topic:
+        st.info("Preparing your AI lesson...")
 
-topic = st.text_input("Enter a topic you want to learn")
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=f"""
+            Teach {topic} to {student_class} students
+            in {subject}.
 
-if st.button("Start Learning"):
-    st.write("Your selected class:", student_class)
-    st.info(f"Preparing a lesson for {student_class} {subject} students...")
-    st.write("Your selected subject:", subject)
-    st.write("Your selected topic:", topic)
+            Include:
+            1. Simple explanation
+            2. Important points
+            3. Two easy examples
+            4. Three practice questions with answers
+
+            Use simple language suitable for the class.
+            """
+        )
+
+        st.subheader("📚 Your AI Lesson")
+        st.markdown(response.text)
+    else:
+        st.warning("Please enter a topic first!")
+    
