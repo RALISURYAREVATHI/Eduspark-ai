@@ -3,4 +3,4 @@ streamlit
 sympy
 pandas
 numpy
-
+PyPDF2
