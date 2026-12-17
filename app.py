@@ -128,7 +128,7 @@ with st.form("level_quiz"):
         answer = st.radio(
             f"{i+1}. {question}",
             options,
-            index=None,
+            index=0,
             key=f"{level}_{i}"
         )
         answers.append(answer)
