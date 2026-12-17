@@ -419,7 +419,11 @@ if st.button("Start Learning", key="smart_learning_button"):
                 3. Two easy examples
                 4. Three practice questions with answers
 
-                Use simple language suitable for the class.
+                Follow the official {curriculum} syllabus for {student_class}.
+                Use age-appropriate language and board-specific terminology.
+                Explain concepts according to the selected curriculum.
+                Do not invent textbook chapters or syllabus details.
+                If exact textbook content is unavailable, clearly say so.
                 """
             )
 
