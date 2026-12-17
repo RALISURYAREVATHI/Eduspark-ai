@@ -118,9 +118,18 @@ question_bank = {
     ]
 }
 
-questions = random.sample(question_bank[level], 3)
 
-questions = random.sample(question_bank[level], 3)
+if (
+    "quiz_questions" not in st.session_state
+    or st.session_state.get("quiz_level") != level
+):
+    st.session_state.quiz_questions = random.sample(
+        question_bank[level], 3
+    )
+    st.session_state.quiz_level = level
+
+questions = st.session_state.quiz_questions
+
 with st.form("level_quiz"):
     answers = []
 
@@ -301,6 +310,24 @@ if st.button("Ask Gemini"):
         submitted = st.form_submit_button("Submit Quiz")
 
     if submitted:
+        if submitted:
+    if any(answer is None for answer in answers):
+        st.warning("Please answer all questions!")
+    else:
+        score = sum(
+            answer.strip().lower() == questions[i][2].strip().lower()
+            for i, answer in enumerate(answers)
+        )
+
+        st.success(f"Your {level} score: {score}/3")
+
+        if score == 3:
+            st.balloons()
+            st.write("Outstanding! 🌟")
+        elif score >= 2:
+            st.write("Great work! Keep going! 👏")
+        else:
+            st.write("Keep practising. You can do it! 💪")
         score = 0
 
         for i, answer in enumerate(answers):
