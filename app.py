@@ -300,3 +300,19 @@ if uploaded_file is not None:
             st.write(f"Your answer: {answer if answer else 'Not answered'}")
             st.write(f"Correct answer: {correct_answers[i]}")
 
+# Smart Learning
+st.divider()
+
+st.header("🧠 Smart Learning")
+
+st.write("Learn any topic with simple explanations and examples.")
+subject = st.selectbox(
+    "Choose a subject",
+    ["Mathematics", "Science", "English", "Computer Science"]
+)
+
+topic = st.text_input("Enter a topic you want to learn")
+
+if st.button("Start Learning"):
+    st.write("Your selected subject:", subject)
+    st.write("Your selected topic:", topic)
