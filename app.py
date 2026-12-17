@@ -385,7 +385,8 @@ st.header("🧠 Smart Learning")
 st.write("Learn any topic with simple explanations and examples.")
 student_class = st.selectbox(
     "Choose your class",
-    [f"Class {i}" for i in range(1, 11)]
+    [f"Class {i}" for i in range(1, 11)],
+    key="smart_learning_class"
 )
 subject = st.selectbox(
     "Choose a subject",
