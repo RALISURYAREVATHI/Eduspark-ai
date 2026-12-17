@@ -151,14 +151,44 @@ if submitted:
         else:
             st.write("Keep practising. You can do it! 💪")
 
-def extract_mcqs(text):
-    pattern = r"Question\s+\d+:\s*(.*?)(?=Question\s+\d+:|$)"
 
-    matches = re.findall(pattern, text, re.DOTALL | re.IGNORECASE)
+def extract_mcqs(text):
+    # Remove unwanted website and PDF text
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"Edit PDF Files On DoxMate", " ", text, flags=re.I)
+    text = re.sub(
+        r"Show\s*Ans?w?er\s*&\s*Explanation",
+        " ",
+        text,
+        flags=re.I
+    )
+    text = re.sub(
+        r"\d{1,2}/\d{1,2}/\d{2,4},\s*\d{1,2}:\d{2}\s*(?:AM|PM)",
+        " ",
+        text,
+        flags=re.I
+    )
+    text = re.sub(
+        r"MCQs with Answers for CBSE Class 4 Mathematics",
+        " ",
+        text,
+        flags=re.I
+    )
+    text = re.sub(r"\b\d+\s*/\s*\d+\b", " ", text)
+
+    # Find each question
+    matches = re.findall(
+        r"Question\s+\d+:\s*(.*?)(?=Question\s+\d+:|$)",
+        text,
+        re.DOTALL | re.IGNORECASE
+    )
 
     extracted_questions = []
 
     for item in matches:
+        # Remove common PDF page decorations
+        item = re.sub(r"Chrome is fast.*", " ", item, flags=re.I | re.S)
+
         options = re.findall(
             r"\(([a-d])\)\s*(.*?)(?=\([a-d]\)|$)",
             item,
@@ -172,13 +202,15 @@ def extract_mcqs(text):
                 maxsplit=1
             )[0].strip()
 
-            choices = [option[1].strip() for option in options[:4]]
+            choices = [
+                re.sub(r"\s+", " ", option[1]).strip()
+                for option in options[:4]
+            ]
 
-            extracted_questions.append(
-                (question_text, choices)
-            )
+            extracted_questions.append((question_text, choices))
 
     return extracted_questions
+
 
 # PDF Question Bank
 st.divider()
