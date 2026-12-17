@@ -426,11 +426,17 @@ if st.button("Start Learning", key="smart_learning_button"):
                 If exact textbook content is unavailable, clearly say so.
                 """
             )
-
             st.subheader("📚 Your AI Lesson")
             st.markdown(response.text)
+
         except Exception as e:
-            st.error(f"Gemini error: {e}")
+            if "429" in str(e):
+                st.warning(
+                    "Our AI tutor has reached today's free usage limit. "
+                    "Please try again later."
+                )
+            else:
+                st.error(f"Something went wrong: {e}")
 
     else:
         st.warning("Please enter a topic first!")
