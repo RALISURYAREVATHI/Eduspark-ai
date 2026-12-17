@@ -397,6 +397,11 @@ topic = st.text_input(
     "Enter a topic you want to learn",
     key="smart_learning_topic"
 )
+curriculum = st.selectbox(
+    "Choose your curriculum",
+    ["AP State Board", "CBSE"],
+    key="smart_learning_curriculum"
+)
 if st.button("Start Learning", key="smart_learning_button"):
     if topic:
         st.info("Preparing your AI lesson...")
@@ -406,7 +411,7 @@ if st.button("Start Learning", key="smart_learning_button"):
                 model="gemini-3.8-flash",
                 contents=f"""
                 Teach {topic} to {student_class} students
-                in {subject}.
+                following the {curriculum} curriculum in {subject}.
 
                 Include:
                 1. Simple explanation
