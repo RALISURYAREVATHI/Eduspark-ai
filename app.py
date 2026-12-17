@@ -80,56 +80,67 @@ if st.button("Solve Equation"):
 
 # Practice Quiz
 st.divider()
-
 st.header("📝 Practice Quiz")
+st.write("Choose your difficulty level!")
 
-st.write("Test your mathematics knowledge!")
+level = st.selectbox(
+    "Select Difficulty",
+    ["Easy", "Medium", "Hard"]
+)
 
-with st.form("practice_quiz"):
+if level == "Easy":
+    questions = [
+        ("What is 5 + 3?", ["6", "8", "9", "10"], "8"),
+        ("What is 10 - 4?", ["4", "5", "6", "7"], "6"),
+        ("What is 3 × 4?", ["7", "12", "14", "16"], "12")
+    ]
 
-    q1 = st.radio(
-        "1. What is 5 + 3?",
-        ["6", "8", "9", "10"],
-        index=None
-    )
+elif level == "Medium":
+    questions = [
+        ("Solve: x + 5 = 12", ["5", "6", "7", "8"], "7"),
+        ("What is 15 × 4?", ["45", "50", "60", "65"], "60"),
+        ("Solve: 2*x = 18", ["7", "8", "9", "10"], "9")
+    ]
 
-    q2 = st.radio(
-        "2. What is 4 × 6?",
-        ["20", "22", "24", "26"],
-        index=None
-    )
+else:
+    questions = [
+        ("Solve: 3*x + 5 = 20", ["4", "5", "6", "7"], "5"),
+        ("What is 12 squared?", ["124", "132", "144", "156"], "144"),
+        ("Solve: 5*x - 10 = 30", ["6", "7", "8", "9"], "8")
+    ]
 
-    q3 = st.radio(
-        "3. Solve: x + 5 = 12",
-        ["5", "7", "8", "9"],
-        index=None
-    )
+with st.form("level_quiz"):
+    answers = []
+
+    for i, (question, options, correct) in enumerate(questions):
+        answer = st.radio(
+            f"{i+1}. {question}",
+            options,
+            index=None,
+            key=f"{level}_{i}"
+        )
+        answers.append(answer)
 
     submitted = st.form_submit_button("Submit Quiz")
 
 if submitted:
-
-    if None in [q1, q2, q3]:
-        st.warning("Please answer all three questions!")
+    if None in answers:
+        st.warning("Please answer all questions!")
 
     else:
-        score = 0
+        score = sum(
+            answers[i] == questions[i][2]
+            for i in range(len(questions))
+        )
 
-        if q1 == "8":
-            score += 1
-
-        if q2 == "24":
-            score += 1
-
-        if q3 == "7":
-            score += 1
-
-        st.success(f"Your score: {score}/3")
+        st.success(f"Your {level} score: {score}/3")
 
         if score == 3:
             st.balloons()
-            st.write("Excellent! Perfect score! 🌟")
-        elif score >= 1:
-            st.write("Good effort! Keep practising! 👍")
+            st.write("Outstanding! 🌟")
+        elif score >= 2:
+            st.write("Great work! Keep going! 👏")
         else:
-            st.write("Don't give up! Try again! 💪")
+            st.write("Keep practising. You can do it! 💪")
+
+
