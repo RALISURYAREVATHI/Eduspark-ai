@@ -249,6 +249,15 @@ if uploaded_file is not None:
         pdf_text += page.extract_text() or ""
 
     st.success("PDF uploaded successfully!")
+    st.divider()
+st.subheader("🤖 Ask Gemini AI")
+
+user_question = st.text_input("Ask me anything")
+
+if st.button("Ask Gemini"):
+    if user_question:
+        response = model.generate_content(user_question)
+        st.write(response.text)
 
     st.text_area(
         "Extracted PDF Text",
