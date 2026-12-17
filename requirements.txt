@@ -4,3 +4,4 @@ sympy
 pandas
 numpy
 PyPDF2
+google-generativeai
