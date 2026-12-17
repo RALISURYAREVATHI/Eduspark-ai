@@ -152,16 +152,14 @@ if submitted:
             st.write("Keep practising. You can do it! 💪")
 
 
+
+
 def extract_mcqs(text):
-    # Remove unwanted website and PDF text
+    # Remove common PDF headers and website decorations
     text = re.sub(r"https?://\S+", " ", text)
-    text = re.sub(r"Edit PDF Files On DoxMate", " ", text, flags=re.I)
-    text = re.sub(
-        r"Show\s*Ans?w?er\s*&\s*Explanation",
-        " ",
-        text,
-        flags=re.I
-    )
+    text = re.sub(r"Edit PDF Files On\s*DoxMate", " ", text, flags=re.I)
+    text = re.sub(r"Show\s*Answer\s*&\s*Explanation", " ", text, flags=re.I)
+    text = re.sub(r"Show\s*Answ\s*er\s*&\s*Explanation", " ", text, flags=re.I)
     text = re.sub(
         r"\d{1,2}/\d{1,2}/\d{2,4},\s*\d{1,2}:\d{2}\s*(?:AM|PM)",
         " ",
@@ -174,25 +172,32 @@ def extract_mcqs(text):
         text,
         flags=re.I
     )
-    text = re.sub(r"\b\d+\s*/\s*\d+\b", " ", text)
 
-    # Find each question
+    # Keep only the section containing the 10 questions
+    start = re.search(r"Question\s+1\s*:", text, re.I)
+    end = re.search(r"Quick revision:", text, re.I)
+
+    if start:
+        text = text[start.start():end.start() if end else len(text)]
+
+    # Split the text at each question heading
     matches = re.findall(
-        r"Question\s+\d+:\s*(.*?)(?=Question\s+\d+:|$)",
+        r"Question\s+\d+\s*:\s*(.*?)(?=Question\s+\d+\s*:|$)",
         text,
-        re.DOTALL | re.IGNORECASE
+        re.I | re.S
     )
 
     extracted_questions = []
 
     for item in matches:
-        # Remove common PDF page decorations
+        # Remove page numbers and advertisement text
+        item = re.sub(r"\b\d+\s*/\s*\d+\b", " ", item)
         item = re.sub(r"Chrome is fast.*", " ", item, flags=re.I | re.S)
 
         options = re.findall(
             r"\(([a-d])\)\s*(.*?)(?=\([a-d]\)|$)",
             item,
-            re.DOTALL | re.IGNORECASE
+            re.I | re.S
         )
 
         if len(options) >= 4:
@@ -210,7 +215,6 @@ def extract_mcqs(text):
             extracted_questions.append((question_text, choices))
 
     return extracted_questions
-
 
 # PDF Question Bank
 st.divider()
