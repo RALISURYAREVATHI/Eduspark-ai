@@ -90,7 +90,7 @@ level = st.selectbox(
     ["Easy", "Medium", "Hard"]
 )
 
-
+questions = random.sample(question_bank[level], 3)
 with st.form("level_quiz"):
     answers = []
 
