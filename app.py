@@ -125,4 +125,32 @@ if submitted:
         else:
             st.write("Keep practising. You can do it! 💪")
 
+# PDF Question Bank
+st.divider()
+
+st.header("📚 Smart Question Bank")
+
+st.write("Upload a PDF to extract its questions.")
+
+uploaded_file = st.file_uploader(
+    "Upload your question bank PDF",
+    type=["pdf"]
+)
+
+if uploaded_file is not None:
+    pdf_reader = PyPDF2.PdfReader(uploaded_file)
+
+    pdf_text = ""
+
+    for page in pdf_reader.pages:
+        pdf_text += page.extract_text() or ""
+
+    st.success("PDF uploaded successfully!")
+
+    st.text_area(
+        "Extracted PDF Text",
+        pdf_text,
+        height=300
+    )
+
 
