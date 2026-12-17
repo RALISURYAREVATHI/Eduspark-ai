@@ -248,9 +248,21 @@ if uploaded_file is not None:
     st.subheader("🤖 Automatically Extracted Questions")
 
     st.write(f"Questions found: {len(extracted_questions)}")
+    with st.form("pdf_quiz_form"):
+        answers = []
 
-    for i, (question, options) in enumerate(extracted_questions):
-        st.write(f"**Question {i+1}: {question}**")
-        for option in options:
-            st.write(f"- {option}")
+        for i, (question, options) in enumerate(extracted_questions):
+            answer = st.radio(
+                f"{i+1}. {question}",
+                options,
+                index=None,
+                key=f"pdf_{i}"
+            )
+            answers.append(answer)
 
+        submitted = st.form_submit_button("Submit Quiz")
+
+    if submitted:
+        answered = sum(answer is not None for answer in answers)
+        st.success(f"You answered {answered} out of {len(extracted_questions)} questions!")
+    
