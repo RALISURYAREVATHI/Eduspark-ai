@@ -77,3 +77,59 @@ if st.button("Solve Equation"):
 
     except Exception:
         st.error("Please enter a valid equation.")
+
+# Practice Quiz
+st.divider()
+
+st.header("📝 Practice Quiz")
+
+st.write("Test your mathematics knowledge!")
+
+with st.form("practice_quiz"):
+
+    q1 = st.radio(
+        "1. What is 5 + 3?",
+        ["6", "8", "9", "10"],
+        index=None
+    )
+
+    q2 = st.radio(
+        "2. What is 4 × 6?",
+        ["20", "22", "24", "26"],
+        index=None
+    )
+
+    q3 = st.radio(
+        "3. Solve: x + 5 = 12",
+        ["5", "7", "8", "9"],
+        index=None
+    )
+
+    submitted = st.form_submit_button("Submit Quiz")
+
+if submitted:
+
+    if None in [q1, q2, q3]:
+        st.warning("Please answer all three questions!")
+
+    else:
+        score = 0
+
+        if q1 == "8":
+            score += 1
+
+        if q2 == "24":
+            score += 1
+
+        if q3 == "7":
+            score += 1
+
+        st.success(f"Your score: {score}/3")
+
+        if score == 3:
+            st.balloons()
+            st.write("Excellent! Perfect score! 🌟")
+        elif score >= 1:
+            st.write("Good effort! Keep practising! 👍")
+        else:
+            st.write("Don't give up! Try again! 💪")
