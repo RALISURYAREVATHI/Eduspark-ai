@@ -3,6 +3,10 @@ import streamlit as st
 import random
 import re
 import PyPDF2
+import google.generativeai as genai
+genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
+
+model = genai.GenerativeModel("gemini-2.0-flash")
 from sympy import symbols, Eq, solve, sympify
 st.set_page_config(
     page_title="EduSpark AI",
