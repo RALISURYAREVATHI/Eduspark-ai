@@ -306,6 +306,10 @@ st.divider()
 st.header("🧠 Smart Learning")
 
 st.write("Learn any topic with simple explanations and examples.")
+student_class = st.selectbox(
+    "Choose your class",
+    [f"Class {i}" for i in range(1, 11)]
+)
 subject = st.selectbox(
     "Choose a subject",
     ["Mathematics", "Science", "English", "Computer Science"]
@@ -314,5 +318,7 @@ subject = st.selectbox(
 topic = st.text_input("Enter a topic you want to learn")
 
 if st.button("Start Learning"):
+    st.write("Your selected class:", student_class)
+    st.info(f"Preparing a lesson for {student_class} {subject} students...")
     st.write("Your selected subject:", subject)
     st.write("Your selected topic:", topic)
