@@ -191,9 +191,13 @@ def extract_mcqs(text):
 
     for item in matches:
         # Remove page numbers and advertisement text
-        item = re.sub(r"\b\d+\s*/\s*\d+\b", " ", item)
-        item = re.sub(r"Chrome is fast.*", " ", item, flags=re.I | re.S)
-
+       item = re.sub(r"\b\d+\s*/\s*\d+\b", " ", item)
+item = re.sub(
+    r"Chrome is fast.*?(?=\([a-d]\)|Question\s+\d+\s*:|$)",
+    " ",
+    item,
+    flags=re.I | re.S
+)
         options = re.findall(
             r"\(([a-d])\)\s*(.*?)(?=\([a-d]\)|$)",
             item,
@@ -254,6 +258,7 @@ if uploaded_file is not None:
         "98,765",
         "2",
         "none of these",
+        "5,005",
         "79,999",
         "1,00,000",
         "9771",
