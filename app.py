@@ -267,7 +267,22 @@ if uploaded_file is not None:
     extracted_questions = extract_mcqs(pdf_text)
 
     st.divider()
+st.subheader("🤖 Ask Gemini AI")
 
+user_question = st.text_input("Ask me anything")
+
+if st.button("Ask Gemini"):
+    if user_question:
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=user_question
+        )
+        st.write(response.text)
+
+# Smart Learning
+st.divider()
+
+st.header("🧠 Smart Learning")
 st.subheader("🤖 Ask Gemini AI")
 user_question = st.text_input("Ask me anything")
 
@@ -367,6 +382,23 @@ st.divider()
 
 st.header("🧠 Smart Learning")
 
+st.write("Learn any topic with simple explanations and examples.")
+student_class = st.selectbox(
+    "Choose your class",
+    [f"Class {i}" for i in range(1, 11)]
+)
+subject = st.selectbox(
+    "Choose a subject",
+    ["Mathematics", "Science", "English", "Computer Science"]
+)
+
+topic = st.text_input("Enter a topic you want to learn")
+
+if st.button("Start Learning"):
+    st.write("Your selected class:", student_class)
+    st.info(f"Preparing a lesson for {student_class} {subject} students...")
+    st.write("Your selected subject:", subject)
+    st.write("Your selected topic:", topic)
 st.write("Learn any topic with simple explanations and examples.")
 student_class = st.selectbox(
     "Choose your class",
